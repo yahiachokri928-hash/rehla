@@ -226,6 +226,22 @@ Q2:
 
 Le code source comportera une erreur de syntaxe Dart (`SyntaxError`), car les marqueurs de conflit Git (`<<<<<<<`, `=======`, `>>>>>>>`) ne constituent pas du code Dart valide. En conséquence, l'application ne pourra pas compiler et `flutter run` échouera.
 
+---
+
+TP 7 — Rihla se souvient
+
+Partie 1 
+
+Q1 :
+`shared_preferences` ne stocke nativement que des types de données primitifs (`int`, `double`, `bool`, `String`, `List<String>`). Il ne sait pas enregistrer directement des objets métier complexes comme `Destination`. On convertit donc chaque objet `Destination` en texte JSON avec `jsonEncode()` pour pouvoir sauvegarder une `List<String>`.
+
+Q2 :
+`FavorisModel()..charger()` utilise l'opérateur de cascade (`..`). Il crée l'instance de `FavorisModel`, déclenche l'exécution de la méthode `charger()` sur cette instance, puis renvoie l'objet `FavorisModel` lui-même (ce qui est requis par le paramètre `create` du Provider).
+Avec `FavorisModel().charger()`, l'expression renverrait la valeur retournée par la méthode, soit un `Future<void>`, ce qui provoquerait une erreur de compilation car le Provider attend une instance de `FavorisModel`.
+
+Q3 :
+L'opération `charger()` est asynchrone (`await`). Les widgets de l'interface sont construits avant la fin de la lecture sur le disque. Si on oublie `notifyListeners()`, les données sont bien chargées dans la Map en mémoire, mais Flutter n'en est pas informé : l'interface ne se reconstruit pas et continue d'afficher 0 favori (cœurs vides, badge à 0) jusqu'à ce qu'un autre événement force un rafraîchissement.
+
 
 
 
