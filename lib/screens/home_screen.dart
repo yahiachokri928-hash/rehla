@@ -85,61 +85,94 @@ class _HomeScreenState extends State<HomeScreen> {
                 .where((d) => d.categorie == _categorie)
                 .toList();
 
-        return RefreshIndicator(
-          onRefresh: _actualiser,
-          child: ListView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.all(20),
-            children: [
-              const HomeHeader(prenom: 'Yasmine'),
-              const SizedBox(height: 20),
-              const SearchBox(),
-              const SizedBox(height: 20),
-              HeroBanner(destination: listeDestinations.first),
-              const SizedBox(height: 24),
-              const SectionTitle(title: 'Catégories'),
-              const SizedBox(height: 16),
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
+        final theme = Theme.of(context);
+        final cs = theme.colorScheme;
+
+        return Column(
+          children: [
+            if (ApiService.depuisCache)
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                color: cs.errorContainer,
                 child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    for (final c in categories)
-                      Padding(
-                        padding: const EdgeInsets.only(right: 8),
-                        child: ChoiceChip(
-                          label: Text(c),
-                          selected: _categorie == c,
-                          onSelected: (_) {
-                            setState(() {
-                              _categorie = c;
-                            });
-                          },
-                        ),
+                    Icon(
+                      Icons.wifi_off,
+                      size: 18,
+                      color: cs.onErrorContainer,
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      'Hors connexion : données enregistrées',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: cs.onErrorContainer,
+                        fontWeight: FontWeight.w600,
                       ),
+                    ),
                   ],
                 ),
               ),
-              const SizedBox(height: 16),
-              const SectionTitle(
-                title: 'Populaires',
-                action: 'Voir tout',
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: _actualiser,
+                child: ListView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  padding: const EdgeInsets.all(20),
+                  children: [
+                    const HomeHeader(prenom: 'Yasmine'),
+                    const SizedBox(height: 20),
+                    const SearchBox(),
+                    const SizedBox(height: 20),
+                    HeroBanner(destination: listeDestinations.first),
+                    const SizedBox(height: 24),
+                    const SectionTitle(title: 'Catégories'),
+                    const SizedBox(height: 16),
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: [
+                          for (final c in categories)
+                            Padding(
+                              padding: const EdgeInsets.only(right: 8),
+                              child: ChoiceChip(
+                                label: Text(c),
+                                selected: _categorie == c,
+                                onSelected: (_) {
+                                  setState(() {
+                                    _categorie = c;
+                                  });
+                                },
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    const SectionTitle(
+                      title: 'Populaires',
+                      action: 'Voir tout',
+                    ),
+                    const SizedBox(height: 12),
+                    if (destinationsFiltrees.isEmpty)
+                      const Center(
+                        child: Padding(
+                          padding: EdgeInsets.all(20),
+                          child: Text('Aucune destination dans cette catégorie'),
+                        ),
+                      )
+                    else
+                      for (final d in destinationsFiltrees)
+                        DestinationCard(
+                          key: ValueKey(d.id),
+                          destination: d,
+                        ),
+                  ],
+                ),
               ),
-              const SizedBox(height: 12),
-              if (destinationsFiltrees.isEmpty)
-                const Center(
-                  child: Padding(
-                    padding: EdgeInsets.all(20),
-                    child: Text('Aucune destination dans cette catégorie'),
-                  ),
-                )
-              else
-                for (final d in destinationsFiltrees)
-                  DestinationCard(
-                    key: ValueKey(d.id),
-                    destination: d,
-                  ),
-            ],
-          ),
+            ),
+          ],
         );
       },
     );

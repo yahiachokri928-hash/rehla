@@ -248,4 +248,16 @@ Suggestion IA modifiée ou rejetée :
 Copilot a suggéré d'attendre l'écriture sur le disque (`await prefs.setBool(...)`) avant d'appeler `notifyListeners()` dans `basculerTheme()`.
 Cette suggestion a été modifiée : on met à jour la variable `_sombre` et on appelle `notifyListeners()` immédiatement pour que l'interface bascule sans aucun délai perceptible, puis on sauvegarde dans `SharedPreferences` en arrière-plan.
 
+Partie 3 — Le mode hors-ligne
+
+Q1 :
+Parce qu'une réponse HTTP avec un code d'erreur (ex. 404, 500) contient souvent un message d'erreur ou du HTML et non le JSON valide attendu. Si on mettait en cache avant la vérification du code de statut HTTP, on écraserait des données valides précédemment enregistrées par du contenu corrompu.
+
+Q2 :
+L'utilisateur voit l'écran d'erreur avec le texte « Impossible de charger les destinations » et le bouton « Réessayer ». Comme c'est la toute première ouverture sans connexion, aucun cache n'existe encore sur l'appareil (`prefs.getString(_cleCache)` retourne `null`), ce qui déclenche le `rethrow` et fait passer le `FutureBuilder` dans sa branche d'erreur.
+
+Q3 :
+`rethrow` relance l'exception interceptée dans le bloc `catch` en conservant sa pile d'appels d'origine. C'est le `FutureBuilder` dans `HomeScreen` qui récupère cette erreur via `snapshot.hasError`, ce qui lui permet d'afficher l'interface d'erreur et de proposer à l'utilisateur de réessayer.
+
+
 
