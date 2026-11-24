@@ -6,6 +6,7 @@ import '../services/api_service.dart';
 import '../data/destinations.dart';
 import '../models/destination.dart';
 import '../providers/favoris_model.dart';
+import '../providers/reglages_model.dart';
 import '../widgets/home_header.dart';
 import '../widgets/search_box.dart';
 import '../widgets/hero_banner.dart';
@@ -160,6 +161,22 @@ class _HomeScreenState extends State<HomeScreen> {
     ];
 
     return Scaffold(
+      appBar: AppBar(
+        title: const Text('Rihla'),
+        actions: [
+          IconButton(
+            icon: Icon(
+              context.watch<ReglagesModel>().sombre
+                  ? Icons.light_mode
+                  : Icons.dark_mode,
+            ),
+            tooltip: context.watch<ReglagesModel>().sombre
+                ? 'Mode clair'
+                : 'Mode sombre',
+            onPressed: () => context.read<ReglagesModel>().basculerTheme(),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: ecrans[_onglet],
       ),

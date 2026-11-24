@@ -242,6 +242,10 @@ Avec `FavorisModel().charger()`, l'expression renverrait la valeur retournée pa
 Q3 :
 L'opération `charger()` est asynchrone (`await`). Les widgets de l'interface sont construits avant la fin de la lecture sur le disque. Si on oublie `notifyListeners()`, les données sont bien chargées dans la Map en mémoire, mais Flutter n'en est pas informé : l'interface ne se reconstruit pas et continue d'afficher 0 favori (cœurs vides, badge à 0) jusqu'à ce qu'un autre événement force un rafraîchissement.
 
+Partie 2 — Un thème mémorisé
 
+Suggestion IA modifiée ou rejetée :
+Copilot a suggéré d'attendre l'écriture sur le disque (`await prefs.setBool(...)`) avant d'appeler `notifyListeners()` dans `basculerTheme()`.
+Cette suggestion a été modifiée : on met à jour la variable `_sombre` et on appelle `notifyListeners()` immédiatement pour que l'interface bascule sans aucun délai perceptible, puis on sauvegarde dans `SharedPreferences` en arrière-plan.
 
 

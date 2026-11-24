@@ -2,12 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'providers/favoris_model.dart';
+import 'providers/reglages_model.dart';
 import 'screens/home_screen.dart';
 
 void main() {
   runApp(
-    ChangeNotifierProvider(
-      create: (_) => FavorisModel()..charger(),
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => FavorisModel()..charger()),
+        ChangeNotifierProvider(create: (_) => ReglagesModel()..charger()),
+      ],
       child: const RihlaApp(),
     ),
   );
@@ -16,15 +20,27 @@ void main() {
 class RihlaApp extends StatelessWidget {
   const RihlaApp({super.key});
 
+  static const graine = Color(0xFF0E7C86);
+
   @override
   Widget build(BuildContext context) {
+    final sombre = context.watch<ReglagesModel>().sombre;
+
     return MaterialApp(
       title: 'Rihla',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0E7C86)),
+        colorScheme: ColorScheme.fromSeed(seedColor: graine),
       ),
+      darkTheme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: graine,
+          brightness: Brightness.dark,
+        ),
+      ),
+      themeMode: sombre ? ThemeMode.dark : ThemeMode.light,
       home: const HomeScreen(),
     );
   }

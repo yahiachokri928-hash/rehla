@@ -9,12 +9,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:rehla/main.dart';
 import 'package:rehla/providers/favoris_model.dart';
+import 'package:rehla/providers/reglages_model.dart';
 
 void main() {
   testWidgets('Rihla app starts', (WidgetTester tester) async {
     await tester.pumpWidget(
-      ChangeNotifierProvider(
-        create: (_) => FavorisModel(),
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider(create: (_) => FavorisModel()),
+          ChangeNotifierProvider(create: (_) => ReglagesModel()),
+        ],
         child: const RihlaApp(),
       ),
     );
