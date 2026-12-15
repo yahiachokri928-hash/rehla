@@ -4,6 +4,7 @@ palier1:
 
 palier2:
 
+
 Réponse 1: 
 L'avatar se colle juste à côté du texte au lieu d'être à droite. 
 Sans Expanded, la Column ne prend pas toute la largeur disponible pour pousser l'avatar.
